@@ -1,6 +1,7 @@
 import type { API, Characteristic, DynamicPlatformPlugin, Logging, PlatformAccessory, PlatformConfig, Service } from 'homebridge';
 
 import { PLATFORM_NAME, PLUGIN_NAME, listOfServices  } from './settings.js';
+import { registerMatterAccessory } from './platformMatterServices.js';
 
 /**
  * Dynamically import services from listOfServices in ./settings.js
@@ -78,8 +79,10 @@ export class HttpSensorsAndSwitchesHomebridgePlatform implements DynamicPlatform
         // see if an accessory with the same uuid has already been registered and restored from
         // the cached devices we stored in the `configureAccessory` method above
         const existingAccessory = this.accessories.find(accessory => accessory.UUID === uuid);
+        let platformAccessory: PlatformAccessory;
 
         if (existingAccessory) {
+          platformAccessory = existingAccessory;
           // the accessory already exists
           this.log.info('Restoring existing accessory from cache:', existingAccessory.displayName);
 
@@ -107,6 +110,7 @@ export class HttpSensorsAndSwitchesHomebridgePlatform implements DynamicPlatform
 
           // create a new accessory
           const accessory = new this.api.platformAccessory(device.deviceName, uuid);
+          platformAccessory = accessory;
 
           // store a copy of the device object in the `accessory.context`
           // the `context` property can be used to store any data about the accessory you may need
@@ -126,6 +130,11 @@ export class HttpSensorsAndSwitchesHomebridgePlatform implements DynamicPlatform
           // link the accessory to your platform
           this.api.registerPlatformAccessories(PLUGIN_NAME, PLATFORM_NAME, [accessory]);
         }
+
+        void registerMatterAccessory(this, platformAccessory, device).catch(error => {
+          const message = error instanceof Error ? error.message : String(error);
+          this.log.error(`${device.deviceName}: Failed to register Matter accessory: ${message}`);
+        });
       }
     }
   }

@@ -1,4 +1,14 @@
-## [2.3.4] - in progress
+## [3.0.0] - in progress
+
+### Added
+- Added optional Matter exposure for supported accessories while preserving the existing HomeKit services and HTTP, HTTPS, and MQTT configurations.
+- Added Matter mappings that route supported commands through the existing HomeKit service handlers and synchronize state changes.
+- Combined temperature/humidity sensors are represented by separate Matter temperature and humidity endpoints.
+
+### Fixed
+- Routed humidity updates to the humidity endpoint and stopped sending air-quality accessories' carbon monoxide concentration to an unsupported Matter cluster.
+
+## [2.3.4]
 - "node": "^22.12.0 || ^24.0.0 || ^26.0.0",
 - Dropped support for Node.js 20; minimum required version is now 22.12.0.
 - Updated Axios to `^1.21.1` and MQTT to `^5.16.1`.

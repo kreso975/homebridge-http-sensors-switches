@@ -13,13 +13,26 @@
 
 [![verified-by-homebridge](https://badgen.net/badge/homebridge/verified/purple)](https://github.com/homebridge/homebridge/wiki/Verified-Plugins) &nbsp;
 <img src="https://img.shields.io/badge/node-^22.12.0%20%7C%7C%20^24.0.0%20%7C%7C%20^26.0.0-brightgreen"> &nbsp;
-<img src="https://img.shields.io/badge/homebridge-^1.8.0%20%7C%7C%20^2.0.0-brightgreen"> &nbsp;
+<img src="https://img.shields.io/badge/homebridge-^2.5.0-brightgreen"> &nbsp;
 [![Donate](https://img.shields.io/badge/donate-PayPal-blue.svg)](https://paypal.me/kreso975)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-donate-gray?logo=ko-fi&logoColor=white&labelColor=blue)](https://ko-fi.com/kreso975)
 
 This plugin communicates with your devices using HTTP or MQTT. Currently it supports Light Bulb, Switches, Outlets, Fan, Valve, Sprinkler / Irrigation, Shower, Tap, Door, Garage Door, Shades / Blinds, Temperature/Humidity, Motion, Contact and Occupancy sensor, Air Quality, Smoke, Carbon Dioxide and Light Sensor.  
     
 Simple Discord Webhooks available in Light Bulb, Switches and Outlets and sensors.   
+
+<br>
+
+## Matter support
+Starting with plugin v3.0.0 - Matter support requires Homebridge v2.5.0 or newer. The plugin continues to operate through HomeKit on earlier supported
+Homebridge versions, including Homebridge v1.8.x and v2.0+.  
+On Homebridge 2, this plugin can expose supported configured devices through both HomeKit and Matter. Enable Matter for the Homebridge bridge in Homebridge's configuration; Homebridge manages Matter pairing, commissioning, QR codes, and controller state. See the [Homebridge Matter setup guide](https://github.com/homebridge-plugins/homebridge-matter/wiki).
+
+Matter commands use the same HomeKit service handlers, so the existing HTTP, HTTPS, and MQTT device configuration remains in use. State changes from polling or MQTT are also reflected in Matter. Existing HomeKit accessories continue to be registered as before, including on Homebridge versions without the Matter API.
+
+Combined HomeKit temperature/humidity sensors use separate temperature and humidity endpoints in a composed Matter accessory.
+
+Supported Matter device types include switches, outlets, lights, temperature/humidity sensors, fans, occupancy and contact sensors, light and air-quality sensors, smoke sensors, doors, windows, window coverings, and valves. Optional carbon monoxide concentration, carbon-dioxide sensors, and battery services remain HomeKit-only, as do types without a compatible Homebridge Matter device type. Actuator accessories are only exposed when their Matter commands can use a writable HomeKit handler. Matter's closure type exposes doors and windows as open/closed/partially open rather than arbitrary percentage positions, and Apple Home may not display this newer device type yet.
 
 <br>
 
@@ -908,23 +921,19 @@ I have several devices built by my self like ESP8266 with relay and I'm just swi
 </details>
 <br><br>  
 
-> [!IMPORTANT]  
-> **Homebridge v2.0 Information**
->
-> This plugin currently supports
-> - `package.json -> engines.homebridge` value of `"^1.8.0 || ^2.0.0"`
-> - `package.json -> devDependencies.homebridge` value of `"^2.0.0"`
->
-> This is to ensure that this plugin will build and run on both Homebridge v1 and v2.
->
+> [!IMPORTANT]
+> **Homebridge compatibility**  
+> Runtime: `package.json -> engines.homebridge` is `"^1.8.0 || ^2.0.0"`  
+> Development: `package.json -> devDependencies.homebridge` is `"^2.5.0"`  
+> Matter is enabled only on compatible Homebridge 2.5.0+ installations.  
 
 > [!IMPORTANT]  
 > **Node v18 Information**  
-> Latest version of plugin supporting Node.js v18 is v2.2.x
+> Latest version of plugin supporting Node.js v18 is v2.2.x  
 > **Node v20 Information**  
-> Latest version of plugin supporting Node.js v20 is v2.3.3
+> Latest version of plugin supporting Node.js v20 is v2.3.3  
 >
-> This template currently has set
+> This template currently has set  
 > - `package.json -> engines.node` value of `"^22.12.0 || ^24.0.0 || ^26.0.0",`
 > 
 <br>

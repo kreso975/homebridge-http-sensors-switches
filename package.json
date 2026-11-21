@@ -27,9 +27,12 @@
   ],
   "keywords": [
     "homebridge-plugin",
+    "supports-hap",
+    "supports-matter",
     "homebridge",
     "homekit",
     "http",
+    "https",
     "mqtt",
     "json",
     "thermometer",
@@ -62,6 +65,7 @@
   "scripts": {
     "build": "rimraf ./dist && tsc",
     "lint": "eslint . --max-warnings=0",
+    "test": "npm run build && node --test",
     "prepublishOnly": "npm run lint && npm run build",
     "watch": "npm run build && npm link && nodemon"
   },
@@ -69,7 +73,7 @@
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.2.0",
     "eslint": "^10.9.0",
-    "homebridge": "^2.4.0",
+    "homebridge": "^2.5.0",
     "nodemon": "^3.1.14",
     "rimraf": "^6.1.3",
     "ts-node": "^10.9.2",
