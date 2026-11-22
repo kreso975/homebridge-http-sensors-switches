@@ -1,0 +1,46 @@
+<link rel="stylesheet" href="./styles.css">
+
+<main class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Homebridge platform</p>
+        <h1>HTTP Sensors and Switches</h1>
+      </div>
+      <button id="save-button" class="button button-primary" type="button">Save configuration</button>
+    </header>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <section class="configuration-top" aria-label="Plugin configuration">
+        <section class="panel platform-panel">
+          <h2>Platform</h2>
+          <div class="platform-fields">
+            <label>
+              <span>Name</span>
+              <input id="platform-name" type="text" autocomplete="off">
+            </label>
+            <label>
+              <span>Description</span>
+              <input id="platform-description" type="text" autocomplete="off">
+            </label>
+          </div>
+        </section>
+
+        <section class="panel devices-panel">
+          <div class="panel-heading">
+            <h2>Devices</h2>
+            <button id="add-device" class="icon-button" type="button" title="Add device" aria-label="Add device">+</button>
+          </div>
+          <div id="device-list" class="device-list"></div>
+        </section>
+    </section>
+
+    <section id="device-editor" class="device-editor">
+      <div class="empty-state">
+        <h2>No device selected</h2>
+        <p>Add a device or select one from the list.</p>
+      </div>
+    </section>
+  </main>
+
+<script type="module" src="./index.js"></script>

@@ -36,6 +36,20 @@ Supported Matter device types include switches, outlets, lights, temperature/hum
 
 <br>
 
+## Custom Homebridge Configuration UI
+
+The plugin includes a custom configuration page in the Homebridge UI for adding, editing, and deleting devices. It shows settings relevant to the selected device type and conditionally displays related options, such as Shared Polling fields and RGB/HSV settings.
+
+The custom page is enabled by default with the top-level `"customUi": true` setting in the plugin's `config.schema.json`. To use Homebridge's standard schema-based editor instead, change that setting to:
+
+```json
+"customUi": false,
+```
+
+This is a plugin schema setting, not a property to add to the platform's `config.json` entry.
+
+<br>
+
 ## <img src="https://github.com/kreso975/homebridge-http-sensors-switches/blob/latest/img/share.svg?raw=true" alt="Shared Polling" height=26 width=26 /> Shared Polling
 > [!NOTE]  
 > Multiple accessories can use same data source http://url/source.json  

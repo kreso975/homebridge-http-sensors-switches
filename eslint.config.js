@@ -42,6 +42,18 @@ export default tseslint.config(
       },
     },
   },
+  {
+    files: ['homebridge-ui/**/*.js'],
+    languageOptions: {
+      globals: {
+        document: 'readonly',
+        window: 'readonly',
+      },
+    },
+    rules: {
+      '@typescript-eslint/no-use-before-define': 'off',
+    },
+  },
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
 );

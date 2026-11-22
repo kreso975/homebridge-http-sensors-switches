@@ -4,6 +4,7 @@
 - Added optional Matter exposure for supported accessories while preserving the existing HomeKit services and HTTP, HTTPS, and MQTT configurations.
 - Added Matter mappings that route supported commands through the existing HomeKit service handlers and synchronize state changes.
 - Combined temperature/humidity sensors are represented by separate Matter temperature and humidity endpoints.
+- Added a custom Homebridge configuration UI for managing devices, with schema-aware fields and conditional settings. The UI can be disabled by setting the top-level `"customUi": false` in `config.schema.json`.
 
 ### Fixed
 - Routed humidity updates to the humidity endpoint and stopped sending air-quality accessories' carbon monoxide concentration to an unsupported Matter cluster.

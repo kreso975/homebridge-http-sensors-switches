@@ -1,0 +1,561 @@
+:root {
+  color-scheme: light dark;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #10141b;
+  color: #edf2f7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background: #10141b;
+}
+
+.app-shell {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.app-header,
+.panel-heading,
+.editor-heading,
+.form-actions,
+.field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.app-header {
+  margin-bottom: 16px;
+}
+
+.panel-heading {
+  margin-bottom: 12px;
+}
+
+.panel-heading h2 {
+  margin-bottom: 0;
+}
+
+.app-header > div,
+.configuration-top > *,
+.device-editor {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: #9aa7b8;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: 24px;
+}
+
+h2 {
+  margin-bottom: 12px;
+  font-size: 17px;
+}
+
+.configuration-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+
+.platform-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  min-width: 0;
+}
+
+.platform-fields label {
+  margin-bottom: 0;
+}
+
+.panel,
+.device-editor,
+.empty-state {
+  border: 1px solid #283241;
+  border-radius: 10px;
+  background: #171d27;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+
+.panel,
+.device-editor {
+  width: 100%;
+  min-width: 0;
+  padding: 16px;
+}
+
+.platform-panel label,
+.form-grid label,
+.mqtt-connection-field label,
+.discord-settings-field label {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  min-width: 0;
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid #3a4658;
+  border-radius: 7px;
+  background: #0f141c;
+  color: #f8fafc;
+  padding: 9px 10px;
+  font: inherit;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #7c4dff;
+  outline-offset: 1px;
+  border-color: #7c4dff;
+}
+
+.device-type-field span {
+  color: #f4a261;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.device-type-field select {
+  border-color: #c9822b;
+}
+
+.device-type-field select:focus {
+  outline-color: #f4a261;
+  border-color: #f4a261;
+}
+
+.password-control {
+  position: relative;
+  display: block;
+}
+
+.password-control input {
+  padding-right: 44px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  place-items: center;
+  padding: 6px;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #9aa7b8;
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  background: #273244;
+  color: #fff;
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid #7c4dff;
+  outline-offset: 1px;
+}
+
+.password-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.password-toggle[aria-pressed="false"] .password-toggle-slash {
+  display: none;
+}
+
+.button,
+.icon-button,
+.device-card,
+.field-toggle {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.button,
+.icon-button {
+  min-height: 38px;
+  border-radius: 7px;
+  background: #273244;
+  color: #fff;
+  padding: 8px 12px;
+}
+
+.button-primary {
+  background: #7346df;
+}
+
+.button-danger {
+  background: #a93b4a;
+}
+
+.icon-button {
+  width: 38px;
+  padding: 0;
+  font-size: 22px;
+  line-height: 38px;
+}
+
+.device-list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.device-card {
+  flex: 0 0 min(220px, 70%);
+  min-width: 170px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #202838;
+  color: #edf2f7;
+  text-align: left;
+  padding: 10px;
+}
+
+.device-card.selected {
+  border-color: #8b67e8;
+  background: #2a2442;
+}
+
+.device-card strong,
+.device-card small {
+  display: block;
+}
+
+.device-card small {
+  margin-top: 3px;
+  color: #9eabbc;
+}
+
+.empty-state {
+  min-height: 240px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: #abb7c5;
+}
+
+.empty-state h2 {
+  margin-bottom: 6px;
+  color: #edf2f7;
+}
+
+.editor-heading {
+  margin-bottom: 16px;
+}
+
+.delete-confirmation {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 0 16px;
+}
+
+.form-grid.mqtt-connection-fields {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-areas:
+    "interval interval interval . . ."
+    "broker broker broker broker port port"
+    "username username username password password password";
+}
+
+.mqtt-connection-field {
+  min-width: 0;
+}
+
+.mqtt-connection-field-mqttReconnectInterval {
+  grid-area: interval;
+}
+
+.mqtt-connection-field-mqttReconnectInterval input {
+  width: calc(66.6667% - 5.333px);
+}
+
+.mqtt-connection-field-mqttBroker {
+  grid-area: broker;
+}
+
+.mqtt-connection-field-mqttPort {
+  grid-area: port;
+}
+
+.mqtt-connection-field-mqttUsername {
+  grid-area: username;
+}
+
+.mqtt-connection-field-mqttPassword {
+  grid-area: password;
+}
+
+.form-grid.discord-settings-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.discord-settings-field-discordWebhook,
+.discord-settings-field-discordMessage {
+  grid-column: 1 / -1;
+}
+
+.conditional-field {
+  display: contents;
+}
+
+.conditional-field[hidden] {
+  display: none;
+}
+
+.shared-polling-fields[hidden] {
+  display: none;
+}
+
+.form-grid.battery-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+}
+
+.battery-fields > label {
+  width: 100%;
+  min-width: 0;
+}
+
+.form-section {
+  margin-top: 16px;
+  border-top: 1px solid #283241;
+  padding-top: 16px;
+}
+
+.form-section > .form-section {
+  margin-left: 16px;
+  border-top: 0;
+  border-left: 2px solid #3a4658;
+  padding: 2px 0 2px 14px;
+}
+
+.form-section > .form-section > summary {
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.form-section > .form-grid,
+.form-section > details,
+.form-section > .schema-section {
+  margin-top: 12px;
+}
+
+.schema-section {
+  margin-top: 12px;
+}
+
+.schema-section h3 {
+  margin-bottom: 10px;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.form-section:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.form-section summary {
+  cursor: pointer;
+  color: #edf2f7;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  list-style-position: outside;
+}
+
+.form-section:not([open]) {
+  padding-bottom: 4px;
+}
+
+.form-section:not([open]) summary {
+  margin-bottom: 0;
+}
+
+.field-row {
+  align-items: flex-start;
+}
+
+.field-row label {
+  flex: 1;
+}
+
+.field-toggle {
+  min-height: 40px;
+  border-radius: 7px;
+  background: #273244;
+  color: #fff;
+  padding: 9px 10px;
+}
+
+.status {
+  min-height: 20px;
+  margin-bottom: 10px;
+  color: #9fb1c4;
+  font-size: 13px;
+}
+
+.status.error {
+  color: #ff9aa5;
+}
+
+.status.success {
+  color: #79d6a1;
+}
+
+.checkbox-field {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  justify-content: start;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.checkbox-field span {
+  line-height: 1.4;
+}
+
+.checkbox-field input {
+  width: 18px;
+  min-height: 18px;
+  margin: 0;
+}
+
+@media (min-width: 1400px) {
+  .app-shell {
+    padding: 24px 32px;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1000px) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    padding: 12px;
+  }
+
+  .app-header {
+    align-items: flex-start;
+  }
+
+  .platform-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .device-list {
+    max-height: 240px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid.discord-settings-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid.battery-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .app-header {
+    flex-direction: column;
+  }
+
+  .app-header .button {
+    width: 100%;
+  }
+
+  .editor-heading {
+    align-items: flex-start;
+  }
+}
+

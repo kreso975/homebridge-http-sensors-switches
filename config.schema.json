@@ -1,6 +1,7 @@
 {
   "pluginAlias": "HttpSensorsAndSwitches",
   "pluginType": "platform",
+  "customUi": true,
   "headerDisplay": "Sensors, Switches, Lights",
   "footerDisplay": "Please use Unique ID's",
   "singular": true,

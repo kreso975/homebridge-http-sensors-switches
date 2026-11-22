@@ -58,6 +58,12 @@
     "plugin"
   ],
   "main": "dist/index.js",
+  "files": [
+    "dist",
+    "homebridge-ui",
+    "config.schema.json",
+    "CHANGELOG.md"
+  ],
   "engines": {
     "node": "^22.12.0 || ^24.0.0 || ^26.0.0",
     "homebridge": "^1.8.0 || ^2.0.0"
