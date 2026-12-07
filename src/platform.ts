@@ -26,6 +26,8 @@ export class HttpSensorsAndSwitchesHomebridgePlatform implements DynamicPlatform
 
   // this is used to track restored cached accessories
   public readonly accessories: PlatformAccessory[] = [];
+  public isShuttingDown = false;
+  public isMatterUnavailable = false;
 
   constructor(
     public readonly log: Logging,
@@ -34,6 +36,10 @@ export class HttpSensorsAndSwitchesHomebridgePlatform implements DynamicPlatform
   ) {
     this.Service = api.hap.Service;
     this.Characteristic = api.hap.Characteristic;
+
+    this.api.on('shutdown', () => {
+      this.isShuttingDown = true;
+    });
 
     this.log.debug('Finished initializing platform:', this.config.name);
 

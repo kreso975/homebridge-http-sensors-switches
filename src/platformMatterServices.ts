@@ -285,6 +285,22 @@ function buildBindings(
     const colorTemperatureCharacteristic = characteristic(service, C.ColorTemperature);
     const hasColorTemperature = hasSetHandler(colorTemperatureCharacteristic);
 
+    if (hasHueSaturation || hasColorTemperature) {
+      addDefault('colorControl', {
+        colorMode: hasHueSaturation ? 0 : 2,
+      });
+    }
+
+    if (hasColorTemperature) {
+      const minMireds = colorTemperatureCharacteristic.props.minValue;
+      const maxMireds = colorTemperatureCharacteristic.props.maxValue;
+      addDefault('colorControl', {
+        colorTempPhysicalMinMireds: typeof minMireds === 'number' ? Math.max(1, minMireds) : 1,
+        colorTempPhysicalMaxMireds: typeof maxMireds === 'number' ? Math.min(65279, maxMireds) : 65279,
+        coupleColorTempToLevelMinMireds: typeof minMireds === 'number' ? Math.max(1, minMireds) : 1,
+      });
+    }
+
     deviceType = hasHueSaturation && hasBrightness
       ? 'ExtendedColorLight'
       : hasColorTemperature && hasBrightness
@@ -383,6 +399,7 @@ function buildBindings(
     if (!hasSetHandler(activeCharacteristic)) {
       return;
     }
+    addDefault('fanControl', { fanModeSequence: 5 });
     const active = add(service, C.Active, 'fanControl', 'fanMode', value => asBoolean(value) ? 3 : 0);
     const speedCharacteristic = characteristic(service, C.RotationSpeed);
     const speed = hasSetHandler(speedCharacteristic)
@@ -611,10 +628,23 @@ function matterAccessory(
 
   for (const binding of mapping.bindings) {
     binding.characteristic.on('change', change => {
+      if (platform.isShuttingDown || platform.isMatterUnavailable || !platform.api.isMatterEnabled?.()) {
+        return;
+      }
       void api.updateAccessoryState(accessory.UUID, binding.cluster, {
         [binding.attribute]: binding.toMatter(change.newValue),
       }, binding.partId).catch(error => {
+        if (platform.isShuttingDown || !platform.api.isMatterEnabled?.()) {
+          return;
+        }
         const message = error instanceof Error ? error.message : String(error);
+        if (
+          message.includes('Matter is not enabled for this bridge.')
+          && message.includes('or Homebridge is shutting down')
+        ) {
+          platform.isMatterUnavailable = true;
+          return;
+        }
         platform.log.warn(`${device.deviceName}: Failed to update Matter state (${binding.cluster}.${binding.attribute}): ${message}`);
       });
     });

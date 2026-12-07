@@ -6,10 +6,11 @@ import { setImmediate } from 'node:timers/promises';
 import { matterValueConversions, registerMatterAccessory } from '../dist/platformMatterServices.js';
 
 class FakeCharacteristic extends EventEmitter {
-  constructor(value, writable = false) {
+  constructor(value, writable = false, props = {}) {
     super();
     this.value = value;
     this.writable = writable;
+    this.props = props;
     if (writable) {
       this.on('set', () => undefined);
     }
@@ -49,6 +50,7 @@ function platformWithMatter(characteristics, deviceType = 'Switch', enabledServi
           DimmableLight: 'matter-dimmable-light',
           ColorTemperatureLight: 'matter-color-temperature-light',
           ExtendedColorLight: 'matter-extended-color-light',
+          Fan: 'matter-fan',
           TemperatureSensor: 'matter-temperature-sensor',
           HumiditySensor: 'matter-humidity-sensor',
           AirQualitySensor: 'matter-air-quality-sensor',
@@ -63,6 +65,8 @@ function platformWithMatter(characteristics, deviceType = 'Switch', enabledServi
     },
     Characteristic: {
       On: 'On',
+      Active: 'Active',
+      RotationSpeed: 'RotationSpeed',
       Brightness: 'Brightness',
       Hue: 'Hue',
       Saturation: 'Saturation',
@@ -74,6 +78,7 @@ function platformWithMatter(characteristics, deviceType = 'Switch', enabledServi
     },
     Service: {
       Switch: 'Switch',
+      Fanv2: 'Fanv2',
       Lightbulb: 'Lightbulb',
       TemperatureSensor: 'TemperatureSensor',
       HumiditySensor: 'HumiditySensor',
@@ -148,6 +153,42 @@ test('Matter commands reuse HomeKit setters and publish HomeKit state changes', 
   }]);
 });
 
+test('Matter state changes are not sent after Homebridge shutdown begins', async () => {
+  const on = new FakeCharacteristic(false, true);
+  const { platform, accessory, updates } = platformWithMatter({ On: on });
+
+  await registerMatterAccessory(platform, accessory);
+  platform.isShuttingDown = true;
+  on.emit('change', { newValue: true });
+  await setImmediate();
+
+  assert.deepEqual(updates, []);
+});
+
+test('Matter teardown rejections stop further updates without warning', async () => {
+  const on = new FakeCharacteristic(false, true);
+  const { platform, accessory } = platformWithMatter({ On: on });
+  let updateAttempts = 0;
+  const warnings = [];
+  platform.api.matter.updateAccessoryState = async () => {
+    updateAttempts += 1;
+    throw new Error([
+      'Cannot update Matter accessory switch-uuid: Matter is not enabled for this bridge.',
+      'It has no active matter configuration to register against (or Homebridge is shutting down).',
+    ].join(' '));
+  };
+  platform.log.warn = (...args) => warnings.push(args);
+
+  await registerMatterAccessory(platform, accessory);
+  on.emit('change', { newValue: true });
+  await setImmediate();
+  on.emit('change', { newValue: false });
+  await setImmediate();
+
+  assert.equal(updateAttempts, 1);
+  assert.deepEqual(warnings, []);
+});
+
 test('lights expose only configured Matter capabilities', async () => {
   const { platform, accessory, registered } = platformWithMatter({
     On: new FakeCharacteristic(false, true),
@@ -196,6 +237,7 @@ test('color lights select a Matter type that matches their writable HomeKit capa
   const matterAccessory = registered[0].accessories[0];
   assert.equal(matterAccessory.deviceType, 'matter-extended-color-light');
   assert.ok(matterAccessory.clusters.colorControl);
+  assert.equal(matterAccessory.clusters.colorControl.colorMode, 0);
   assert.ok(matterAccessory.clusters.levelControl);
 });
 
@@ -205,7 +247,7 @@ test('color-temperature lights use the matching Matter device type', async () =>
     Brightness: new FakeCharacteristic(50, true),
     Hue: new FakeCharacteristic(180),
     Saturation: new FakeCharacteristic(50),
-    ColorTemperature: new FakeCharacteristic(250, true),
+    ColorTemperature: new FakeCharacteristic(140, true, { minValue: 140, maxValue: 500 }),
   }, 'LightBulb');
 
   await registerMatterAccessory(platform, accessory);
@@ -213,7 +255,27 @@ test('color-temperature lights use the matching Matter device type', async () =>
   const matterAccessory = registered[0].accessories[0];
   assert.equal(matterAccessory.deviceType, 'matter-color-temperature-light');
   assert.ok(matterAccessory.clusters.colorControl);
+  assert.deepEqual(matterAccessory.clusters.colorControl, {
+    colorMode: 2,
+    colorTempPhysicalMinMireds: 140,
+    colorTempPhysicalMaxMireds: 500,
+    coupleColorTempToLevelMinMireds: 140,
+    colorTemperatureMireds: 140,
+  });
   assert.ok(matterAccessory.clusters.levelControl);
+});
+
+test('fans provide the required Matter fan mode sequence', async () => {
+  const { platform, accessory, registered } = platformWithMatter({
+    Active: new FakeCharacteristic(true, true),
+    RotationSpeed: new FakeCharacteristic(50, true),
+  }, 'Fan', ['Fanv2']);
+
+  await registerMatterAccessory(platform, accessory);
+
+  const matterAccessory = registered[0].accessories[0];
+  assert.equal(matterAccessory.deviceType, 'matter-fan');
+  assert.equal(matterAccessory.clusters.fanControl.fanModeSequence, 5);
 });
 
 test('temperature and humidity measurements use separate Matter endpoints', async () => {
