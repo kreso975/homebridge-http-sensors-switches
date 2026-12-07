@@ -1,4 +1,7 @@
-## [3.0.0] - in progress
+## [3.0.1] - in Progress
+
+
+## [3.0.0] - 2025-12-07
 
 ### Added
 - Added optional Matter exposure for supported accessories while preserving the existing HomeKit services and HTTP, HTTPS, and MQTT configurations.
@@ -9,7 +12,7 @@
 ### Fixed
 - Routed humidity updates to the humidity endpoint and stopped sending air-quality accessories' carbon monoxide concentration to an unsupported Matter cluster.
 
-## [2.3.4]
+## [2.3.4] - 2025-11-12
 - "node": "^22.12.0 || ^24.0.0 || ^26.0.0",
 - Dropped support for Node.js 20; minimum required version is now 22.12.0.
 - Updated Axios to `^1.21.1` and MQTT to `^5.16.1`.
@@ -34,7 +37,7 @@
 - In practice: for `LightSensor`, `0` is transformed to `0.0001` before updating the characteristic.
 
 
-## [2.3.1] - in progress
+## [2.3.1]
 ### ✅ New Features
 - Battery monitoring adding to all sensors types
 
